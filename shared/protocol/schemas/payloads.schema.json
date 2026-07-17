@@ -1,0 +1,137 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://height-sort-sim.local/schema/payloads-1.0.json",
+  "$defs": {
+    "system.heartbeat": {
+      "type": "object", "additionalProperties": false,
+      "required": ["process_session_id", "uptime_ms", "local_state"],
+      "properties": {
+        "process_session_id": {"type": "string", "format": "uuid"},
+        "uptime_ms": {"type": "integer", "minimum": 0},
+        "local_state": {"type": "string", "minLength": 1}
+      }
+    },
+    "system.ready": {
+      "type": "object", "additionalProperties": false, "required": ["ready", "reason"],
+      "properties": {"ready": {"type": "boolean"}, "reason": {"type": "string"}}
+    },
+    "system.fault": {
+      "type": "object", "additionalProperties": false,
+      "required": ["code", "message", "recoverable"],
+      "properties": {
+        "code": {"type": "string", "minLength": 1},
+        "message": {"type": "string"},
+        "recoverable": {"type": "boolean"}
+      }
+    },
+    "system.reset": {
+      "type": "object", "additionalProperties": false, "required": ["reason"],
+      "properties": {"reason": {"type": "string"}}
+    },
+    "system.command_ack": {
+      "type": "object", "additionalProperties": false,
+      "required": ["command_message_id", "accepted", "reason", "duplicate"],
+      "properties": {
+        "command_message_id": {"type": ["string", "null"]},
+        "accepted": {"type": "boolean"},
+        "reason": {"type": "string"},
+        "duplicate": {"type": "boolean"}
+      }
+    },
+    "scene.spawn_box": {
+      "type": "object", "additionalProperties": false,
+      "required": ["box_id", "height_class", "dimensions_m", "mass_kg"],
+      "properties": {
+        "box_id": {"type": "string", "minLength": 1},
+        "height_class": {"enum": ["high", "low"]},
+        "dimensions_m": {"type": "array", "items": {"type": "number", "exclusiveMinimum": 0}, "minItems": 3, "maxItems": 3},
+        "mass_kg": {"type": "number", "exclusiveMinimum": 0}
+      }
+    },
+    "sensor.height_detected": {
+      "type": "object", "additionalProperties": false,
+      "required": ["sensor_id", "box_id", "height_m", "is_high"],
+      "properties": {
+        "sensor_id": {"type": "string", "minLength": 1},
+        "box_id": {"type": "string", "minLength": 1},
+        "height_m": {"type": "number", "minimum": 0},
+        "is_high": {"type": "boolean"}
+      }
+    },
+    "sensor.loading_complete": {
+      "type": "object", "additionalProperties": false, "required": ["box_id", "complete"],
+      "properties": {"box_id": {"type": "string", "minLength": 1}, "complete": {"type": "boolean"}}
+    },
+    "sensor.target_reached": {
+      "type": "object", "additionalProperties": false, "required": ["box_id", "target", "reached"],
+      "properties": {
+        "box_id": {"type": "string", "minLength": 1},
+        "target": {"enum": ["left", "right"]},
+        "reached": {"type": "boolean"}
+      }
+    },
+    "plc.sort_decision": {
+      "type": "object", "additionalProperties": false, "required": ["program_number", "direction"],
+      "properties": {"program_number": {"type": "integer", "minimum": 1, "maximum": 2}, "direction": {"enum": ["left", "right"]}}
+    },
+    "robot.start": {
+      "type": "object", "additionalProperties": false, "required": ["program_number"],
+      "properties": {"program_number": {"type": "integer", "minimum": 1, "maximum": 2}}
+    },
+    "robot.command_ack": {
+      "type": "object", "additionalProperties": false,
+      "required": ["command_message_id", "accepted", "reason", "duplicate", "program_number"],
+      "properties": {
+        "command_message_id": {"type": "string"},
+        "accepted": {"type": "boolean"},
+        "reason": {"type": "string"},
+        "duplicate": {"type": "boolean"},
+        "program_number": {"type": ["integer", "null"], "minimum": 1, "maximum": 2}
+      }
+    },
+    "robot.joint_state": {
+      "type": "object", "additionalProperties": false,
+      "required": ["position_rad", "velocity_rad_s"],
+      "properties": {
+        "position_rad": {"type": "array", "items": {"type": "number"}, "minItems": 6, "maxItems": 6},
+        "velocity_rad_s": {"type": "array", "items": {"type": "number"}, "minItems": 6, "maxItems": 6}
+      }
+    },
+    "robot.tcp_state": {
+      "type": "object", "additionalProperties": false,
+      "required": ["position_m", "quaternion_xyzw"],
+      "properties": {
+        "position_m": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3},
+        "quaternion_xyzw": {"type": "array", "items": {"type": "number"}, "minItems": 4, "maxItems": 4}
+      }
+    },
+    "robot.gripper_state": {
+      "type": "object", "additionalProperties": false,
+      "required": ["state", "width_m", "attached_box_id"],
+      "properties": {
+        "state": {"enum": ["open", "closed"]},
+        "width_m": {"type": "number", "minimum": 0},
+        "attached_box_id": {"type": ["string", "null"]}
+      }
+    },
+    "robot.execution_state": {
+      "type": "object", "additionalProperties": false,
+      "required": ["state", "program_number", "done", "fault_code"],
+      "properties": {
+        "state": {"enum": ["NotReady", "Ready", "Busy", "Done", "Fault", "Paused"]},
+        "program_number": {"type": ["integer", "null"], "minimum": 1, "maximum": 2},
+        "done": {"type": "boolean"},
+        "fault_code": {"type": ["string", "null"]}
+      }
+    },
+    "cycle.complete": {
+      "type": "object", "additionalProperties": false,
+      "required": ["box_id", "direction", "completed"],
+      "properties": {
+        "box_id": {"type": "string", "minLength": 1},
+        "direction": {"enum": ["left", "right"]},
+        "completed": {"type": "boolean"}
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0",
+  "log_level": "INFO",
+  "log_directory": "logs",
+  "simulation_step_s": 0.008333333333333333,
+  "robot_state_publish_hz": 30,
+  "plc_scan_period_ms": 20,
+  "plc_fault_timeout_s": 2.0,
+  "height_threshold_m": 0.22,
+  "drop_z_threshold_m": -0.02,
+  "meters_per_unit": 1.0,
+  "kilograms_per_unit": 1.0,
+  "seconds_per_unit": 1.0
+}

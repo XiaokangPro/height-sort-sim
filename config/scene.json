@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "units": {"length": "meter", "mass": "kilogram", "time": "second"},
+  "world": {"up_axis": "+Z", "gravity_m_s2": [0.0, 0.0, -9.81]},
+  "fixed_step_s": 0.008333333333333333,
+  "max_frame_steps": 8,
+  "conveyor": {
+    "center_m": [0.20, 0.0, 0.05],
+    "size_m": [1.80, 0.42, 0.10],
+    "belt_speed_m_s": 0.28,
+    "spawn_x_m": -0.58,
+    "loading_x_m": 1.05
+  },
+  "targets": {
+    "left": {"center_m": [0.90, 0.50, 0.05], "size_m": [0.48, 0.36, 0.10]},
+    "right": {"center_m": [0.90, -0.50, 0.05], "size_m": [0.48, 0.36, 0.10]}
+  },
+  "boxes": {
+    "high": {"size_m": [0.20, 0.16, 0.30], "mass_kg": 2.0},
+    "low": {"size_m": [0.20, 0.16, 0.14], "mass_kg": 1.2}
+  },
+  "sensors": {
+    "height": {"center_m": [0.56, 0.0, 0.24], "size_m": [0.06, 0.36, 0.40], "high_threshold_m": 0.22},
+    "loading": {"center_m": [1.05, 0.0, 0.23], "size_m": [0.10, 0.36, 0.42]},
+    "left_target": {"center_m": [0.90, 0.50, 0.25], "size_m": [0.40, 0.28, 0.40]},
+    "right_target": {"center_m": [0.90, -0.50, 0.25], "size_m": [0.40, 0.28, 0.40]}
+  },
+  "attachment": {"max_tcp_box_distance_m": 0.13},
+  "drop_bottom_z_m": -0.02,
+  "robot_link_radius_m": 0.025,
+  "camera": {
+    "target_m": [0.45, 0.0, 0.25],
+    "distance_m": 2.8,
+    "azimuth_deg": 145.0,
+    "elevation_deg": 28.0,
+    "near_m": 0.05,
+    "far_m": 50.0
+  }
+}

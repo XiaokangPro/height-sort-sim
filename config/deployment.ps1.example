@@ -1,0 +1,6 @@
+# Copy this file to deployment.ps1 and edit paths when deploying across machines.
+$env:HEIGHT_SORT_ENDPOINTS_FILE = Join-Path $PSScriptRoot 'endpoints.json'
+$env:HEIGHT_SORT_RUNTIME_FILE = Join-Path $PSScriptRoot 'runtime.json'
+$env:HEIGHT_SORT_ROBOT_FILE = Join-Path $PSScriptRoot 'robot.json'
+$env:HEIGHT_SORT_SCENE_FILE = Join-Path $PSScriptRoot 'scene.json'
+$env:HEIGHT_SORT_LOG_DIRECTORY = Join-Path (Split-Path -Parent $PSScriptRoot) 'logs\messages'

@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "command": {
+    "plc_app": {"bind": "tcp://*:5555", "connect": "tcp://127.0.0.1:5555"},
+    "robot_app": {"bind": "tcp://*:5556", "connect": "tcp://127.0.0.1:5556"},
+    "visual_app": {"bind": "tcp://*:5557", "connect": "tcp://127.0.0.1:5557"}
+  },
+  "state": {
+    "plc_app": {"bind": "tcp://*:5565", "connect": "tcp://127.0.0.1:5565"},
+    "robot_app": {"bind": "tcp://*:5566", "connect": "tcp://127.0.0.1:5566"},
+    "visual_app": {"bind": "tcp://*:5567", "connect": "tcp://127.0.0.1:5567"}
+  },
+  "heartbeat_interval_ms": 500,
+  "heartbeat_timeout_ms": 2000,
+  "command_timeout_ms": 1000,
+  "command_max_attempts": 3,
+  "poll_interval_ms": 10,
+  "dedup_cache_size": 2048
+}

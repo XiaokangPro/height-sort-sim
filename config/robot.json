@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "model": "a0_generic_6axis",
+  "provisional_until_kinematics_phase": false,
+  "base_frame": {
+    "position_m": [1.30, 0.0, 0.0],
+    "quaternion_xyzw": [0.0, 0.0, 1.0, 0.0]
+  },
+  "tool_frame": {
+    "position_m": [0.12, 0.0, 0.0],
+    "quaternion_xyzw": [0.0, 0.0, 0.0, 1.0]
+  },
+  "joints": [
+    {"name": "J1", "axis": [0, 0, 1], "link_offset_m": [0, 0, 0.34], "limit_rad": [-2.967, 2.967], "max_velocity_rad_s": 1.5, "max_acceleration_rad_s2": 3.0, "max_jerk_rad_s3": 15.0},
+    {"name": "J2", "axis": [0, 1, 0], "link_offset_m": [0.34, 0, 0], "limit_rad": [-2.094, 2.094], "max_velocity_rad_s": 1.5, "max_acceleration_rad_s2": 3.0, "max_jerk_rad_s3": 15.0},
+    {"name": "J3", "axis": [0, 1, 0], "link_offset_m": [0.30, 0, 0], "limit_rad": [-2.443, 2.443], "max_velocity_rad_s": 1.7, "max_acceleration_rad_s2": 3.4, "max_jerk_rad_s3": 17.0},
+    {"name": "J4", "axis": [1, 0, 0], "link_offset_m": [0.10, 0, 0], "limit_rad": [-3.142, 3.142], "max_velocity_rad_s": 2.0, "max_acceleration_rad_s2": 4.0, "max_jerk_rad_s3": 20.0},
+    {"name": "J5", "axis": [0, 1, 0], "link_offset_m": [0.08, 0, 0], "limit_rad": [-2.094, 2.094], "max_velocity_rad_s": 2.0, "max_acceleration_rad_s2": 4.0, "max_jerk_rad_s3": 20.0},
+    {"name": "J6", "axis": [1, 0, 0], "link_offset_m": [0.06, 0, 0], "limit_rad": [-6.283, 6.283], "max_velocity_rad_s": 2.5, "max_acceleration_rad_s2": 5.0, "max_jerk_rad_s3": 25.0}
+  ],
+  "named_targets": {
+    "home_joint_rad": [0.0, -1.50, -0.30, 0.0, 1.20, 0.0],
+    "pick_tcp": {"position_m": [1.05, 0.0, 0.24], "quaternion_xyzw": [0.0, 0.70710678, 0.0, 0.70710678]},
+    "left_place_tcp": {"position_m": [0.90, 0.50, 0.24], "quaternion_xyzw": [0.0, 0.70710678, 0.0, 0.70710678]},
+    "right_place_tcp": {"position_m": [0.90, -0.50, 0.24], "quaternion_xyzw": [0.0, 0.70710678, 0.0, 0.70710678]}
+  },
+  "programs": {"1": "right", "2": "left"},
+  "ik": {
+    "position_tolerance_m": 0.0015,
+    "orientation_tolerance_rad": 0.008,
+    "max_iterations": 500,
+    "damping": 0.025,
+    "max_step_rad": 0.18,
+    "orientation_weight": 0.35,
+    "seed_shoulder_rad": [-1.2, -0.5, 0.4],
+    "seed_elbow_rad": [-1.4, 0.5, 1.4]
+  },
+  "trajectory": {
+    "sample_period_s": 0.01,
+    "collision_sample_stride": 4
+  },
+  "motion": {
+    "approach_clearance_m": 0.14,
+    "gripper_open_width_m": 0.08,
+    "gripper_closed_width_m": 0.02
+  },
+  "collision": {
+    "link_radius_m": 0.025,
+    "ground_z_m": 0.0,
+    "ground_clearance_m": 0.005,
+    "self_collision_margin_m": 0.006,
+    "static_aabbs": []
+  }
+}

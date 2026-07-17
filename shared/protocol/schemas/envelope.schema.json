@@ -1,0 +1,27 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://height-sort-sim.local/schema/envelope-1.0.json",
+  "title": "Height Sort Message Envelope 1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "message_id", "trace_id", "source", "target", "type", "timestamp_ms", "sequence", "payload"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "message_id": {"type": "string", "format": "uuid"},
+    "trace_id": {"type": "string", "format": "uuid"},
+    "source": {"enum": ["plc_app", "robot_app", "visual_app"]},
+    "target": {"enum": ["plc_app", "robot_app", "visual_app", "broadcast"]},
+    "type": {
+      "enum": [
+        "system.heartbeat", "system.ready", "system.fault", "system.reset", "system.command_ack",
+        "scene.spawn_box", "sensor.height_detected", "sensor.loading_complete",
+        "sensor.target_reached", "plc.sort_decision", "robot.start",
+        "robot.command_ack", "robot.joint_state", "robot.tcp_state",
+        "robot.gripper_state", "robot.execution_state", "cycle.complete"
+      ]
+    },
+    "timestamp_ms": {"type": "integer", "minimum": 0},
+    "sequence": {"type": "integer", "minimum": 0},
+    "payload": {"type": "object"}
+  }
+}
